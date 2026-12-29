@@ -1,9 +1,22 @@
+import type { Metadata } from 'next'
 import Hero from '@/components/Hero'
 import FeaturedItems from '@/components/FeaturedItems'
 import AboutSection from '@/components/AboutSection'
 import VisitSection from '@/components/VisitSection'
 import { getMenuCategories, getMenuItems, getRestaurantInfo } from '@/lib/cosmic'
+import { buildSocialMetadata, getSocialContent } from '@/lib/social'
 import { groupMenu, isFeatured } from '@/lib/utils'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { name, tagline } = await getSocialContent()
+
+  return buildSocialMetadata({
+    siteName: name,
+    title: name,
+    description: tagline,
+    path: '/',
+  })
+}
 
 export default async function HomePage() {
   const [info, categories, items] = await Promise.all([

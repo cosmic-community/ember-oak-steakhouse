@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CosmicBadge from '@/components/CosmicBadge'
 import { getMetafieldValue, getRestaurantInfo } from '@/lib/cosmic'
+import { SITE_URL } from '@/lib/social'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const info = await getRestaurantInfo().catch(() => null)
   const name = getMetafieldValue(info?.metadata?.name) || 'Ember & Oak Steakhouse'
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: name, template: `%s | ${name}` },
     description: getMetafieldValue(info?.metadata?.tagline) || 'Prime steaks and open-fire cooking.',
   }
